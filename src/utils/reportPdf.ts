@@ -70,7 +70,7 @@ export const buildOperationsReport = (
 
   doc.setProperties({
     title: section === 'Complete' ? 'ForgeFlow Complete Operations Report' : `ForgeFlow ${section} Report`,
-    subject: `ForgeFlow ${section} report generated from live demo state`,
+    subject: `ForgeFlow ${section} report generated from current workspace records`,
     author: 'ForgeFlow MFG Ops',
     creator: 'ForgeFlow MFG Ops',
     keywords: 'manufacturing,operations,inventory,production,report',
@@ -449,7 +449,7 @@ export const buildOperationsReport = (
     doc.setTextColor(255, 255, 255);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(12);
-    doc.text('Live demo-state export', margin + 6, 105);
+    doc.text('Workspace data export', margin + 6, 105);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.5);
     doc.text('Values are exported from the same browser state used by the ForgeFlow UI.', margin + 6, 112);
