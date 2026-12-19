@@ -212,8 +212,8 @@ export const Quotations: React.FC = () => {
 
   const currentDraftQuotation = (): Quotation => ({
     ...form,
-    id: editingQuotation?.id || 'PREVIEW',
-    quotationNumber: editingQuotation?.quotationNumber || 'DRAFT-PREVIEW',
+    id: editingQuotation?.id || 'DRAFT',
+    quotationNumber: editingQuotation?.quotationNumber || 'DRAFT',
     enquiryId: form.enquiryId || undefined,
     status: form.status as Quotation['status'],
     items: form.items.map(item => ({ ...item, total: calcItemTotal(item) })),
