@@ -103,7 +103,6 @@ export const Help: React.FC = () => {
           <div className="min-w-0">
             <div className="mb-1 flex flex-wrap items-center gap-2">
               <h2 className="text-lg font-bold text-slate-900">ForgeFlow end-to-end workflow</h2>
-              <span className="rounded-md bg-amber-100 px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">Browser-local</span>
             </div>
             <p className="max-w-4xl text-sm leading-6 text-slate-600">
               The connected workflow is Customer → Enquiry → Quotation → Order → Product BOM → Material Requirement → Inventory Check → Production → Quality Check → Ready → Dispatched → Completed → Reports.
@@ -230,7 +229,7 @@ export const Help: React.FC = () => {
               This workspace stores operational changes in the current browser. It has no shared production database, sign-in service or automatic email delivery. Check active filters, search terms and linked order/material records if a value looks unexpected.
             </p>
             <p className="mt-3 rounded-lg bg-amber-50 p-3 text-xs leading-5 text-amber-900">
-              Reset Workspace Data is destructive. It restores the original customers, enquiries, quotations, orders, production jobs, materials, product BOMs, inventory ledger, purchase/restock requests, notifications, activity history and profile in this browser.
+              Reset Workspace Data is destructive. It erases all browser-saved changes and restores the default workspace records, including customers, enquiries, quotations, orders, production jobs, materials, product BOMs, inventory ledger, purchase/restock requests, notifications, activity history and profile.
             </p>
           </section>
 
