@@ -93,7 +93,7 @@ export const Settings: React.FC = () => {
               <h3 className="text-sm font-semibold text-slate-900">Workspace Data</h3>
             </div>
             <p className="text-xs text-slate-500 leading-relaxed mb-4">
-              Resetting workspace data erases every browser-saved change and restores ForgeFlow to its original sample state. This includes customers and sales records, production jobs, materials, product BOMs, inventory transactions, purchase/restock requests, Product Master records, notifications, activity history, profile data, and saved app preferences.
+              Resetting workspace data erases every browser-saved change and restores the default workspace records. This includes customers and sales records, production jobs, materials, product BOMs, inventory transactions, purchase/restock requests, Product Master records, notifications, activity history, profile data, and saved app preferences.
             </p>
             <button
               onClick={() => setResetDialogOpen(true)}
@@ -138,7 +138,7 @@ export const Settings: React.FC = () => {
       <ConfirmDialog
         open={resetDialogOpen}
         title="Reset Workspace Data"
-        description="This action is destructive for this browser. Every saved change listed below—including products/BOMs, inventory, purchases and profile data—will be erased and replaced with ForgeFlow's original sample data. It cannot be undone."
+        description="This action is destructive for this browser. Every saved change listed below—including products/BOMs, inventory, purchases and profile data—will be erased and replaced with the default workspace records. It cannot be undone."
         details={[
           'Customers & sales — customers, enquiries, quotations and orders.',
           'Manufacturing — production jobs and their status history.',
@@ -154,7 +154,7 @@ export const Settings: React.FC = () => {
         onConfirm={() => {
           resetDemoData();
           setResetDialogOpen(false);
-          toast.success('ForgeFlow workspace restored to the original sample state.');
+          toast.success('Default workspace records restored.');
         }}
         onCancel={() => setResetDialogOpen(false)}
       />
