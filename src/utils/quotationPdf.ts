@@ -25,7 +25,7 @@ export function exportQuotationPdf(quotation: Quotation, customer?: Customer, pr
   y += 12;
 
   const meta = [
-    ['Quotation #', quotation.quotationNumber || 'DRAFT - PREVIEW'],
+    ['Quotation #', quotation.quotationNumber || 'DRAFT'],
     ['Issued', formatDate(quotation.date)],
     ['Valid until', formatDate(quotation.validity)],
     ['Currency', quotation.currency],
@@ -75,7 +75,7 @@ export function exportQuotationPdf(quotation: Quotation, customer?: Customer, pr
       pdf.setFont('helvetica', 'normal');
       pdf.setFontSize(8);
       pdf.setTextColor(148, 163, 184);
-      pdf.text('ForgeFlow demo | Review company identity and terms before sending.', margin, 288);
+      pdf.text('ForgeFlow | Review company identity and terms before sending.', margin, 288);
     },
   });
 
@@ -133,8 +133,8 @@ export function exportQuotationPdf(quotation: Quotation, customer?: Customer, pr
     const url = pdf.output('bloburl');
     const tab = window.open(url, '_blank');
     if (tab) tab.opener = null;
-    else pdf.save('quotation-preview.pdf');
+    else pdf.save('quotation-draft.pdf');
   } else {
-    pdf.save((quotation.quotationNumber === 'DRAFT-PREVIEW' ? 'quotation-draft-preview' : quotation.quotationNumber || 'quotation-draft').replace(/[^a-z0-9-_]/gi, '_') + '.pdf');
+    pdf.save((quotation.quotationNumber === 'DRAFT' ? 'quotation-draft' : quotation.quotationNumber || 'quotation-draft').replace(/[^a-z0-9-_]/gi, '_') + '.pdf');
   }
 }
